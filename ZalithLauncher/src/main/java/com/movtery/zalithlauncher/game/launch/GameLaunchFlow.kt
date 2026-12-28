@@ -136,6 +136,16 @@ class GameLaunchFlow(scope: CoroutineScope) {
             }
         }
 
+        if (!account.isMicrosoftAccount()) {
+            handleError(
+                ErrorViewModel.ThrowableMessage(
+                    title = "Microsoft Account Required",
+                    message = "Fischy Launcher requires an active Microsoft account to launch Minecraft."
+                )
+            )
+            return
+        }
+
         taskExecutor.executePhasesAsync(
             onStart = {
                 taskExecutor.addPhases(
